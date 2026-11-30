@@ -45,11 +45,12 @@
 }
 
 .input-panel {
-  margin-left: 2%;
+  margin-left: 2vw;
+  margin-top: 7.5vw;
 
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: flex-start;
 
   height: 100vh;

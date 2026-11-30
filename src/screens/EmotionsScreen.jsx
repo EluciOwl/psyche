@@ -38,6 +38,23 @@ const DEFAULT_EMOTIONS = [
   text,
 }));
 
+const EMOTIONS_PLEASANT = [
+  "Happy",
+  "Calm",
+  "Proud",
+  "Hopeful",
+  "Love",
+  "Excited",
+];
+const EMOTIONS_UNPLEASANT = [
+  "Lonely",
+  "Ashamed",
+  "Anxious",
+  "Angry",
+  "Sad",
+  "Guilty",
+];
+
 const CARD_TOP_SPACING = 0;
 const CARD_LEFT_SPACING = 15;
 const CARD_GAP = 25;
@@ -45,8 +62,8 @@ const CARD_GAP = 25;
 const EMOTION_TOP_SPACING = 5;
 const EMOTION_GAP = 15;
 
-const PER_COLUMN = 6;
-const COLUMN_WIDTH = 40;
+const PER_ROW = 5;
+const COLUMN_WIDTH = 22.5;
 
 function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
   const [emotions, setEmotions] = useState(() =>
@@ -100,11 +117,11 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
         </div>
         <div className="emotion-list">
           {emotions.map((emotion, emotionCounter) => {
-            const column = Math.floor(emotionCounter / PER_COLUMN);
-            const rowInColumn = emotionCounter % PER_COLUMN;
-            const EMOTION_LEFT_SPACING = column * COLUMN_WIDTH;
+            const row = emotionCounter % PER_ROW;
+            const spotInRow = Math.floor(emotionCounter / PER_ROW);
+            const EMOTION_LEFT_SPACING = row * COLUMN_WIDTH;
             const position = positionObject(
-              rowInColumn,
+              spotInRow,
               EMOTION_TOP_SPACING,
               EMOTION_LEFT_SPACING,
               EMOTION_GAP,
