@@ -13,6 +13,10 @@
 ================================================================== */
 
 .emotions-screen {
+  display: flow-root;
+  position: relative;
+  height: 100vh;
+
   animation: grow 2s ease;
 }
 
@@ -53,7 +57,7 @@
   justify-content: flex-start;
   align-items: flex-start;
 
-  height: 100vh;
+  height: calc(100vh - 7.5vw);
   width: 30vw;
 
   font-size: 3vw;

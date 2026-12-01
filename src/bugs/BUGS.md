@@ -1,12 +1,25 @@
 # Psyche - Bug Log
 
-<img src="https://img.shields.io/badge/bugs%20logged-12-fac775?style=for-the-badge&labelColor=1c1c1c" height="32">
+<img src="https://img.shields.io/badge/bugs%20logged-13-fac775?style=for-the-badge&labelColor=1c1c1c" height="32">
 
 ---
 
 > **Symbols** &nbsp; 🐛 bug &middot; 🔍 cause &middot; 🔧 fix &middot; 💡 takeaway &middot; 👀 watch &middot; ⚠️ warning
 
 <details open>
+<summary><b>2026-12-01</b> &nbsp;·&nbsp; <code>css</code> <code>layout</code> <code>animation</code></summary>
+
+### `EmotionsScreen.css` - Title, drop zone and cards jumped up after 2 seconds
+
+- **🐛** For the first 2s the title, drop zone and cards sat 7.5vw too low, then jumped up. The input panel stayed put.
+- **🔍** Two things together. The input panel's `margin-top` leaked out of `.emotions-screen` (margin collapse), so the whole screen box started 7.5vw down. While `grow` ran, the `scale` made `.emotions-screen` the anchor for its absolute children (`.drop-panel`, `.card-field`), so they measured from that pushed-down box. When the animation ended, the transform was gone, they measured from the page instead and jumped.
+- **🔧** Gave `.emotions-screen` `display: flow-root` (margin stays inside), `position: relative` (always the anchor) and `height: 100vh` (anchor is exactly the screen).
+- **💡** Absolute children are positioned against the nearest parent that has a `position` or a `transform`. `position` keeps that anchor for good, while the `transform` from `grow` only does it during the 2s animation.
+- **👀** Any transform turns the parent into an anchor, even `scale(1)`. A first child's top margin leaks out of a parent that has no `padding-top`, no `border-top` and no `flow-root`.
+
+</details>
+
+<details>
 <summary><b>2026-11-17</b> &nbsp;·&nbsp; <code>css</code> <code>render</code></summary>
 
 ### `ThoughtsScreen.jsx` - Ring got darker when hovering the add button
