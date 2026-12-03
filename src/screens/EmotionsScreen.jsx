@@ -152,19 +152,12 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
         {isCardInZone && <button className="confirm-button">Release</button>}
       </div>
       <ul className="card-field">
-        {thoughts.slice(0, 4).map((thought, cardNumber) => {
-          const position = positionObject(
-            cardNumber,
-            CARD_TOP_SPACING,
-            CARD_LEFT_SPACING,
-            CARD_GAP,
-          );
+        {thoughts.map((thought) => {
           return (
             <Card
               key={thought.id}
               text={thought.text}
               onRemove={() => onRemove(thought.id, setThoughts)}
-              position={position}
             />
           );
         })}

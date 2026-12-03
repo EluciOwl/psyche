@@ -20,13 +20,6 @@
   animation: grow 2s ease;
 }
 
-.emotions-screen .card {
-  cursor: grab;
-
-  position: absolute;
-  width: 20vw;
-}
-
 .emotions-screen .card:hover {
   filter: brightness(1.1);
 }
@@ -36,16 +29,6 @@
   width: 30vw;
 
   pointer-events: none;
-}
-
-.emotions-screen .card-field {
-  width: 30%;
-  height: 70%;
-
-  position: absolute;
-  bottom: 0%;
-  right: 0%;
-  transform: translateY(-5%);
 }
 
 .input-panel {
