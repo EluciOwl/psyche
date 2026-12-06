@@ -17,9 +17,10 @@
 
   position: relative;
 
-  width: min(90%, 80rem);
-  font-size: clamp(1rem, 3vmin, 2rem);
+  width: min(90%, 80rem, 30vh * 4);
   height: auto;
+
+  font-size: clamp(1rem, 3vmin, 2rem);
 
   animation: appear 2s ease;
 }
@@ -37,6 +38,9 @@
   box-shadow:
     0 0 14px rgba(var(--accent), 0.3),
     inset 0 0 18px rgba(var(--accent), 0.1);
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--accent), 0.5) transparent;
 }
 
 .bubble {

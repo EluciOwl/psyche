@@ -43,7 +43,7 @@ function ThoughtsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
             className="thought-input"
             placeholder={typedText}
             spellCheck={false}
-            maxLength={190}
+            maxLength={1000}
             autoComplete="off"
             value={input}
             onChange={(e) => setInput(e.target.value)}
