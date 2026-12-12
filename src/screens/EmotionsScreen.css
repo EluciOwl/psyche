@@ -31,29 +31,35 @@
   pointer-events: none;
 }
 
-.input-panel {
-  margin-left: 2vw;
-  margin-top: 7.5vw;
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
 
+  padding: 0 5vw;
+  column-gap: 2.5vw;
+
+  animation: appear 2s ease;
+}
+
+.input-panel {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
 
-  height: calc(100vh - 7.5vw);
-  width: 30vw;
+  width: auto;
+  height: 25vh;
 
   font-size: 3vw;
-
-  animation: appear 2s ease;
 }
 
 .input-group {
   display: flex;
   align-items: stretch;
   width: 80%;
-  height: 7.5%;
-  gap: 10%;
+  height: 25%;
+  gap: 5%;
 }
 
 .input-group .sparkle-effect {
@@ -186,7 +192,7 @@
   justify-content: center;
 
   min-width: 15%;
-  height: 8%;
+  height: 10%;
   border-radius: 999px;
   padding: 2% 1%;
 
@@ -257,22 +263,6 @@
   transform: scale(0.85);
 }
 
-.drop-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-
-  height: 100vh;
-  width: 30vw;
-
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  gap: clamp(0.5rem, 8vmin, 8rem);
-}
-
 .drop-zone {
   width: 30vw;
   height: 25vh;
@@ -282,8 +272,6 @@
   background-color: rgba(var(--accent), 0.06);
 
   pointer-events: none;
-
-  animation: appear 2s ease;
 }
 
 .drop-text {
@@ -295,10 +283,8 @@
 }
 
 .confirm-button {
-  margin-top: 10%;
-
-  width: 45%;
-  height: 10%;
+  width: 50%;
+  height: 40%;
   border-radius: 1vw;
 
   font-size: 3vw;

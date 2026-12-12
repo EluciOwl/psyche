@@ -60,7 +60,7 @@ const CARD_LEFT_SPACING = 15;
 const CARD_GAP = 25;
 
 const EMOTION_TOP_SPACING = 5;
-const EMOTION_GAP = 15;
+const EMOTION_GAP = 35;
 
 const PER_ROW = 5;
 const COLUMN_WIDTH = 22.5;
@@ -96,60 +96,60 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
 
   return (
     <div className="emotions-screen">
-      <div className="input-panel">
-        <div className="input-group">
-          <input
-            name="emotions"
-            type="text"
-            className="emotions-input"
-            maxLength="15"
-            autoComplete="off"
-            placeholder={typedEmojis}
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && addEmotion()}
-          />
-          <SparkleEffect color={PARTICLE_COLOR}>
-            <button className="add-button" onClick={addEmotion}>
-              +
-            </button>
-          </SparkleEffect>
-        </div>
-        <div className="emotion-list">
-          {emotions.map((emotion, emotionCounter) => {
-            const row = emotionCounter % PER_ROW;
-            const spotInRow = Math.floor(emotionCounter / PER_ROW);
-            const EMOTION_LEFT_SPACING = row * COLUMN_WIDTH;
-            const position = positionObject(
-              spotInRow,
-              EMOTION_TOP_SPACING,
-              EMOTION_LEFT_SPACING,
-              EMOTION_GAP,
-            );
-            return (
-              <div
-                key={emotion.id}
-                className="emotion-box pulse"
-                style={position}
-              >
-                <span className="emotion-text">{emotion.text}</span>
-                <button
-                  className="emotion-remove"
-                  onClick={() => remove(emotion.id, setEmotions)}
+      <HomeButton onClick={() => onNavigate("home")} />
+      <div className="workbench">
+        <div className="input-panel">
+          <div className="input-group">
+            <input
+              name="emotions"
+              type="text"
+              className="emotions-input"
+              maxLength="15"
+              autoComplete="off"
+              placeholder={typedEmojis}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && addEmotion()}
+            />
+            <SparkleEffect color={PARTICLE_COLOR}>
+              <button className="add-button" onClick={addEmotion}>
+                +
+              </button>
+            </SparkleEffect>
+          </div>
+          <div className="emotion-list">
+            {emotions.map((emotion, emotionCounter) => {
+              const row = emotionCounter % PER_ROW;
+              const spotInRow = Math.floor(emotionCounter / PER_ROW);
+              const EMOTION_LEFT_SPACING = row * COLUMN_WIDTH;
+              const position = positionObject(
+                spotInRow,
+                EMOTION_TOP_SPACING,
+                EMOTION_LEFT_SPACING,
+                EMOTION_GAP,
+              );
+              return (
+                <div
+                  key={emotion.id}
+                  className="emotion-box pulse"
+                  style={position}
                 >
-                  X
-                </button>
-              </div>
-            );
-          })}
+                  <span className="emotion-text">{emotion.text}</span>
+                  <button
+                    className="emotion-remove"
+                    onClick={() => remove(emotion.id, setEmotions)}
+                  >
+                    X
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
-      </div>
-      <div className="drop-panel">
-        <HomeButton onClick={() => onNavigate("home")} />
         <div className="drop-zone">
           <span className="drop-text">drop card here</span>
         </div>
-        {isCardInZone && <button className="confirm-button">Release</button>}
+        <button className="confirm-button">Release</button>
       </div>
       <ul className="card-field">
         {thoughts.map((thought) => {
