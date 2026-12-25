@@ -8,9 +8,9 @@
   margin: 0;
   padding: 0;
   gap: 1vh 2.5%;
-  
+
   width: 100vw;
-  
+
   position: absolute;
   left: 0%;
   right: 0%;
@@ -105,4 +105,12 @@
 
 .card-remove:active {
   transform: scale(0.85);
+}
+
+.emotions-screen .card {
+  cursor: grab;
+}
+
+.emotions-screen .grabbing {
+  cursor: grabbing;
 }

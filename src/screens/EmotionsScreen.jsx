@@ -7,6 +7,7 @@ import { useTypewriter } from "../hooks/useTypewriter.js";
 import { SparkleEffect } from "../components/SparkleEffect.jsx";
 import { load, save, KEYS } from "../utils/storage.js";
 import { remove } from "../utils/removeById.js";
+import { useDrag } from "../hooks/useDrag.js";
 
 const PARTICLE_COLOR = "rgba(255, 255, 255, 0.35)";
 
@@ -19,7 +20,6 @@ const INPUT_EMOJIS = [
 ];
 
 const MAX_EMOTIONS = 18;
-
 const DEFAULT_EMOTIONS = [
   "Happy",
   "Lonely",
@@ -38,6 +38,7 @@ const DEFAULT_EMOTIONS = [
   text,
 }));
 
+/* --- for additional classifications later ---
 const EMOTIONS_PLEASANT = [
   "Happy",
   "Calm",
@@ -54,10 +55,7 @@ const EMOTIONS_UNPLEASANT = [
   "Sad",
   "Guilty",
 ];
-
-const CARD_TOP_SPACING = 0;
-const CARD_LEFT_SPACING = 15;
-const CARD_GAP = 25;
+*/
 
 const EMOTION_TOP_SPACING = 5;
 const EMOTION_GAP = 35;
@@ -78,7 +76,6 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
   const typedEmojis = useTypewriter(INPUT_EMOJIS, 200);
 
   const [input, setInput] = useState("");
-
   const cleanValue = input.trim();
 
   const alreadyThere = emotions.some(
@@ -93,6 +90,8 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
 
     setInput("");
   }
+
+  const { activeElementId, pressElement } = useDrag();
 
   return (
     <div className="emotions-screen">
@@ -131,7 +130,12 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
               return (
                 <div
                   key={emotion.id}
-                  className="emotion-box pulse"
+                  className={
+                    activeElementId === emotion.id
+                      ? "emotion-box pulse grabbing"
+                      : "emotion-box pulse"
+                  }
+                  onPointerDown={(event) => pressElement(event, emotion.id)}
                   style={position}
                 >
                   <span className="emotion-text">{emotion.text}</span>
@@ -158,6 +162,8 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
               key={thought.id}
               text={thought.text}
               onRemove={() => onRemove(thought.id, setThoughts)}
+              onPress={(event) => pressElement(event, thought.id)}
+              isGrabbed={activeElementId === thought.id}
             />
           );
         })}

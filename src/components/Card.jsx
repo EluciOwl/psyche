@@ -12,9 +12,13 @@ function getCardFontSize(text) {
   );
 }
 
-export function Card({ text, onRemove, position }) {
+export function Card({ text, onRemove, position, onPress, isGrabbed }) {
   return (
-    <li className="card" style={position}>
+    <li
+      className={isGrabbed ? "card grabbing" : "card"}
+      style={position}
+      onPointerDown={onPress}
+    >
       <span
         className="card-text"
         style={{ fontSize: `${getCardFontSize(text)}cqw` }}

@@ -364,3 +364,7 @@
     filter: brightness(1);
   }
 }
+
+.grabbing {
+  cursor: grabbing;
+}
