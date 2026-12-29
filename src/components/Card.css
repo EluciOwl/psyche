@@ -113,4 +113,5 @@
 
 .emotions-screen .grabbing {
   cursor: grabbing;
+  position: absolute;
 }

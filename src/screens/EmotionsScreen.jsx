@@ -91,10 +91,14 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
     setInput("");
   }
 
-  const { activeElementId, pressElement } = useDrag();
+  const { activeElementId, pressElement, dragPosition, moveElement } =
+    useDrag();
 
   return (
-    <div className="emotions-screen">
+    <div
+      className="emotions-screen"
+      onPointerMove={(event) => moveElement(event)}
+    >
       <HomeButton onClick={() => onNavigate("home")} />
       <div className="workbench">
         <div className="input-panel">
@@ -136,7 +140,11 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
                       : "emotion-box pulse"
                   }
                   onPointerDown={(event) => pressElement(event, emotion.id)}
-                  style={position}
+                  style={
+                    activeElementId === emotion.id
+                      ? { left: dragPosition.x, top: dragPosition.y }
+                      : position
+                  }
                 >
                   <span className="emotion-text">{emotion.text}</span>
                   <button
@@ -164,6 +172,11 @@ function EmotionsScreen({ onNavigate, thoughts, setThoughts, onRemove }) {
               onRemove={() => onRemove(thought.id, setThoughts)}
               onPress={(event) => pressElement(event, thought.id)}
               isGrabbed={activeElementId === thought.id}
+              position={
+                activeElementId === thought.id
+                  ? { left: dragPosition.x, top: dragPosition.y }
+                  : undefined
+              }
             />
           );
         })}
